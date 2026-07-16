@@ -1,0 +1,358 @@
+/* ============================================================
+   style.css — Global styles for the Finance Tracker
+   Uses CSS custom properties so dark mode only needs to
+   override the variables, not every rule.
+   ============================================================ */
+
+:root {
+  --brand-primary: #4f46e5;       /* indigo — main action color   */
+  --brand-secondary: #7c3aed;     /* violet — accent               */
+  --income-color: #10b981;        /* emerald green                 */
+  --expense-color: #ef4444;       /* red                           */
+  --savings-color: #f59e0b;       /* amber                         */
+
+  --bg-page: #f8f9fc;
+  --bg-card: #ffffff;
+  --bg-sidebar: #1e1b4b;          /* deep indigo sidebar           */
+  --sidebar-text: #c7d2fe;
+  --sidebar-active: #ffffff;
+  --sidebar-active-bg: rgba(255,255,255,0.12);
+
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+
+  --border-color: #e5e7eb;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-card-hover: 0 8px 24px rgba(79,70,229,0.10);
+  --radius-card: 14px;
+
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}
+
+/* ---- Reset / Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ---- Sidebar ---- */
+#sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: var(--bg-sidebar);
+  position: fixed;
+  top: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1040;
+  transition: transform var(--transition-base);
+}
+
+#sidebar .brand {
+  padding: 1.5rem 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+#sidebar .brand h5 {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+#sidebar .brand span {
+  color: var(--brand-secondary);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#sidebar nav { flex: 1; padding: 1rem 0.75rem; }
+
+#sidebar nav .nav-link {
+  color: var(--sidebar-text);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+#sidebar nav .nav-link i { font-size: 1.05rem; opacity: 0.85; }
+
+#sidebar nav .nav-link:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+
+#sidebar nav .nav-link.active {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-active);
+  font-weight: 600;
+}
+
+#sidebar nav .nav-link.active i { opacity: 1; }
+
+#sidebar .sidebar-footer {
+  padding: 1rem 0.75rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ---- Main content area ---- */
+#main-content {
+  margin-left: 250px;
+  min-height: 100vh;
+  padding: 1.5rem 2rem;
+  transition: margin-left var(--transition-base);
+}
+
+/* ---- Topbar ---- */
+#topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+#topbar .topbar-left h4 {
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+#topbar .topbar-left p {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* ---- Summary Cards ---- */
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-color);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.stat-card .stat-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.stat-card .stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+
+.stat-card .stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-top: 0.1rem;
+}
+
+.stat-card .stat-sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* ---- Content cards ---- */
+.content-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-color);
+  padding: 1.4rem;
+}
+
+.content-card .card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+/* ---- Transaction rows ---- */
+.tx-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border-color);
+  transition: background var(--transition-fast);
+}
+
+.tx-row:last-child { border-bottom: none; }
+
+.tx-row:hover { background: rgba(79,70,229,0.03); border-radius: 8px; }
+
+.tx-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.tx-info { flex: 1; min-width: 0; }
+.tx-info .tx-title { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tx-info .tx-meta  { font-size: 0.75rem; color: var(--text-secondary); margin-top: 1px; }
+
+.tx-amount { font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+.tx-amount.income  { color: var(--income-color); }
+.tx-amount.expense { color: var(--expense-color); }
+
+/* ---- Budget progress ---- */
+.budget-bar { height: 8px; border-radius: 4px; }
+.budget-bar.over { }
+
+/* ---- Auth pages ---- */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+  padding: 1rem;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+}
+
+.auth-card .auth-logo {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.auth-card .auth-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 2rem;
+}
+
+/* ---- Topbar hamburger (mobile) ---- */
+#sidebar-toggle { display: none; }
+
+/* ---- Animations ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up { animation: fadeInUp 0.4s ease both; }
+
+/* Stagger each card */
+.fade-in-up:nth-child(1) { animation-delay: 0.05s; }
+.fade-in-up:nth-child(2) { animation-delay: 0.10s; }
+.fade-in-up:nth-child(3) { animation-delay: 0.15s; }
+.fade-in-up:nth-child(4) { animation-delay: 0.20s; }
+.fade-in-up:nth-child(5) { animation-delay: 0.25s; }
+.fade-in-up:nth-child(6) { animation-delay: 0.30s; }
+
+/* ---- Toast container ---- */
+#toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ---- Badges / pills ---- */
+.category-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ---- Financial health badge ---- */
+.health-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+}
+
+/* ---- Profile avatar ---- */
+.avatar-circle {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #fff;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ---- Responsive: mobile sidebar ---- */
+@media (max-width: 768px) {
+  #sidebar {
+    transform: translateX(-100%);
+  }
+  #sidebar.open {
+    transform: translateX(0);
+    box-shadow: 0 0 0 100vw rgba(0,0,0,0.4);
+  }
+  #main-content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+  #sidebar-toggle { display: inline-flex; }
+  #topbar { margin-bottom: 1.25rem; }
+  .stat-card .stat-value { font-size: 1.3rem; }
+}
+
+/* ---- Utility ---- */
+.cursor-pointer { cursor: pointer; }
+.fw-600 { font-weight: 600; }
+.text-income  { color: var(--income-color) !important; }
+.text-expense { color: var(--expense-color) !important; }

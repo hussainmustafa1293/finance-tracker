@@ -1,0 +1,39 @@
+
+Transaction	       Category	           Amount	   Date	        Payment	           Type
+	
+Doctor Visit
+Routine checkup       Healthcare	  3000.00	Jul 23, 2026	Cash	          Expense
+                 
+	 
+Course Enrollment
+Online course fee      Education	  5500.00	Jul 7, 2026	Bank Transfer	  Expense
+
+	 
+Electricity Bill
+July electricity bill  Utilities	  6000.00	Jul 6, 2026	Bank Transfer	  Expense	
+
+ 
+Freelance Web Project
+Client website payment  Freelance	  10000.00	Jul 5, 2026	Bank Transfer	  Income	
+ 
+Uber Rides
+Weekly commute          Transport	  3200.00	Jul 4, 2026	Debit Card	  Expense
+
+	 
+Grocery Shopping
+Monthly groceries        Food	           8500.00	Jul 3, 2026	Debit Card	  Expense	 
+
+Netflix Subscription
+Monthly subscription     Entertainment	   1200.00	Jul 1, 2026	Credit Card	  Expense	
+
+ 
+Monthly Salary
+July salary credited      Salary	   30000.00	Jul 1, 2026	Bank Transfer	  Income
+
+	 
+Bimonthly Rent
+Rent of two months        Rent	           25000.00	Jun 11, 2026	Cheque	          Expense	 
+
+
+Monthly Salaray
+June salary credited      Salary	   30000.00	Jun 1, 2026	Bank Transfer	  Income

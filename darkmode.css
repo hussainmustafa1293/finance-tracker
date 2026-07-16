@@ -1,0 +1,177 @@
+/* ============================================================
+   darkmode.css — Dark theme overrides
+   Applied by adding class "dark" to <html>.
+   Only overrides CSS custom properties + specific selectors
+   that can't be handled by variables alone.
+   ============================================================ */
+
+html.dark {
+  --bg-page: #0f172a;
+  --bg-card: #1e293b;
+  --bg-sidebar: #0f172a;
+  --sidebar-text: #94a3b8;
+  --sidebar-active: #ffffff;
+  --sidebar-active-bg: rgba(99,102,241,0.25);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --border-color: #334155;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-card-hover: 0 8px 24px rgba(99,102,241,0.15);
+  --bs-secondary-color: var(--text-muted);
+  --bs-body-color: var(--text-primary);
+  --bs-border-color: var(--border-color);
+  --bs-table-color: var(--text-primary);
+  --bs-table-bg: transparent;
+  --bs-emphasis-color: var(--text-primary);
+}
+
+/* Bootstrap components that rely on their own variables
+   need explicit overrides below */
+
+html.dark body {
+  color: var(--text-primary);
+}
+
+/* ---- Cards, modals, dropdowns ---- */
+html.dark .modal-content,
+html.dark .dropdown-menu {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+html.dark .modal-header,
+html.dark .modal-footer {
+  border-color: var(--border-color);
+}
+
+/* ---- Form controls ---- */
+html.dark .form-control,
+html.dark .form-select,
+html.dark .input-group-text {
+  background-color: #0f172a;
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+html.dark .form-control:focus,
+html.dark .form-select:focus {
+  background-color: #0f172a;
+  border-color: var(--brand-primary);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+}
+
+html.dark .form-control::placeholder { color: var(--text-muted); }
+
+/* ---- Tables ---- */
+html.dark .table {
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+html.dark .table > :not(caption) > * > * {
+  background-color: transparent;
+  border-color: var(--border-color);
+}
+
+html.dark .table-hover > tbody > tr:hover > * {
+  background-color: rgba(99,102,241,0.06);
+}
+
+/* ---- Badges ---- */
+html.dark .badge.bg-light { background-color: #334155 !important; color: var(--text-primary) !important; }
+
+/* ---- Buttons ---- */
+html.dark .btn-outline-secondary {
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+html.dark .btn-outline-secondary:hover {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+html.dark .btn-light {
+  background: #334155;
+  border-color: #334155;
+  color: var(--text-primary);
+}
+
+/* ---- List groups ---- */
+html.dark .list-group-item {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+/* ---- Alerts ---- */
+html.dark .alert-warning {
+  background: rgba(245,158,11,0.12);
+  border-color: rgba(245,158,11,0.3);
+  color: #fcd34d;
+}
+
+html.dark .alert-danger {
+  background: rgba(239,68,68,0.12);
+  border-color: rgba(239,68,68,0.3);
+  color: #fca5a5;
+}
+
+html.dark .alert-success {
+  background: rgba(16,185,129,0.12);
+  border-color: rgba(16,185,129,0.3);
+  color: #6ee7b7;
+}
+
+html.dark .alert-info {
+  background: rgba(99,102,241,0.12);
+  border-color: rgba(99,102,241,0.3);
+  color: #a5b4fc;
+}
+
+/* ---- Progress bars ---- */
+html.dark .progress { background-color: #334155; }
+
+/* ---- Auth card ---- */
+html.dark .auth-card {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* ---- Dropdown items ---- */
+html.dark .dropdown-item {
+  color: var(--text-primary);
+}
+
+html.dark .dropdown-item:hover {
+  background: rgba(99,102,241,0.1);
+  color: var(--text-primary);
+}
+
+/* ---- Toast ---- */
+html.dark .toast {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+/* ---- Nav tabs ---- */
+html.dark .nav-tabs { border-color: var(--border-color); }
+
+html.dark .nav-tabs .nav-link {
+  color: var(--text-secondary);
+}
+
+html.dark .nav-tabs .nav-link.active {
+  background: var(--bg-card);
+  border-color: var(--border-color) var(--border-color) var(--bg-card);
+  color: var(--brand-primary);
+}
+
+/* ---- Close button ---- */
+html.dark .btn-close { filter: invert(1); }
